@@ -1,0 +1,17 @@
+# Secrets / local environment (never commit)
+backend/.env
+backend/config/serviceAccountKey.json
+
+# Dependencies
+node_modules/
+
+# User-uploaded study files (local storage only, not source code)
+backend/uploads/
+
+# Expo / build output
+.expo/
+dist/
+
+# Signing keys
+*.keystore
+*.jks
