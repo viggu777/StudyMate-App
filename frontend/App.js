@@ -83,7 +83,9 @@ Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldPlaySound: true,
     shouldSetBadge: false,
-    shouldShowAlert: true,
+    // SDK 53+ replaced deprecated shouldShowAlert with these two fields
+    shouldShowBanner: true,
+    shouldShowList: true,
   }),
 });
 
