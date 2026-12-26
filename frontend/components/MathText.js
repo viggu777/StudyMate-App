@@ -104,7 +104,7 @@ function AutoWebView({ html, style }) {
     <WebView
       originWhitelist={["*"]}
       source={{ html }}
-      style={[{ height, backgroundColor: "transparent" }, style]}
+      style={[{ height, width: "100%", backgroundColor: "transparent" }, style]}
       containerStyle={{ backgroundColor: "transparent" }}
       scrollEnabled={false}
       showsVerticalScrollIndicator={false}
@@ -157,7 +157,7 @@ export default function MathText({ text, color = "#1f2937", fontSize = 14, textS
   }
 
   return (
-    <View>
+    <View style={{ flex: 1, width: "100%" }}>
       {blocks.map((b, i) => {
         if (b.type === "display") {
           return (

@@ -696,6 +696,10 @@ const styles = StyleSheet.create({
   },
   botBubble: {
     backgroundColor: "rgba(255, 255, 255, 0.95)",
+    // Bot bubbles must claim the available row width (capped by maxWidth:
+    // 80% on messageBubble). Without flex, the MathText WebView sizes the
+    // bubble to its own narrow intrinsic width and text gets clipped.
+    flex: 1,
   },
   userBubble: {
     backgroundColor: theme.primary,

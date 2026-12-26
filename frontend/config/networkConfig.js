@@ -15,7 +15,7 @@
 // 🔧 UPDATE THIS IP WHEN YOUR WIFI CHANGES
 // For Android Emulator: use 10.0.2.2 to access host machine
 // For physical device: use your laptop's WiFi IP (see `hostname -I`)
-const LAPTOP_IP = "10.0.4.22";
+const LAPTOP_IP = "192.168.55.106";
 const BACKEND_PORT = 3001;
 
 // Try to auto-detect the backend host from Expo's debugger host,
@@ -32,10 +32,15 @@ try {
     null;
   if (hostUri && typeof hostUri === "string") {
     const host = hostUri.split(":")[0];
-    // Only accept LAN IPs (ignore localhost / tunnel names here)
-    if (host && /^\d+\.\d+\.\d+\.\d+$/.test(host)) {
+    if (host === "localhost" || host === "127.0.0.1") {
+      // Dev client connected via adb reverse/USB on an emulator:
+      // 10.0.2.2 is the emulator's alias for the host machine.
+      detectedIP = "10.0.2.2";
+    } else if (host && /^\d+\.\d+\.\d+\.\d+$/.test(host)) {
+      // LAN IP (physical device on same Wi-Fi, or emulator NAT host)
       detectedIP = host;
     }
+    // Tunnel hosts (e.g. ngrok) fall through to LAPTOP_IP fallback
   }
 } catch (_) {
   // expo-constants not available — use LAPTOP_IP fallback
